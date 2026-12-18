@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Hälfte sehen · Seeing the Half — Adrian-Structure</title>
+<meta name="claude:search" content="Adrian-Structure Lernmaterial zu Paper 16, The Operator Behind the Half. Interaktiv: der D5-Wurzelgraph zerfaellt unter dem Charakter-Twist D·A + A·D in zwei gleiche Haelften, der Spektralradius faellt von 12 auf 6. Dunkle Tafel, Gold und Cyan, Spectral und IBM Plex Sans, wie das Shtuka-Poster.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Die Hälfte sehen · Seeing the Half">
+<meta property="og:description" content="Der D₅-Wurzelgraph zerfällt unter dem Charakter-Twist in zwei gleiche Hälften — der Spektralradius fällt von 12 auf 6. Interaktives Lernmaterial zu Paper 16. Mathe muss Spaß machen.">
+<meta property="og:image" content="img/titel.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6fb,#080d18);--panel:light-dark(#ffffff,#101829);--line:light-dark(#d5dcea,#22304c);
+ --ink:light-dark(#121a2b,#e2e8f4);--dim:light-dark(#4b5873,#8fa0bf);
+ --gold:light-dark(#a8780f,#e4b23f);--cyan:light-dark(#0f7f86,#5fd0d6);
+ --plus:#5fd0d6;--minus:#e4b23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:#080d18;color:#e2e8f4;padding:34px 0 30px;border-bottom:3px solid #e4b23f}
+.eyebrow{font-size:14px;color:#e4b23f;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.langbtn{cursor:pointer;color:#8fa0bf;background:none;border:1px solid #22304c;border-radius:4px;padding:5px 11px;font:inherit;font-size:13px;min-height:40px}
+.langbtn:hover{color:#5fd0d6;border-color:#5fd0d6}
+h1{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,48px);line-height:1.06;margin:0 0 12px}
+h1 b{color:#e4b23f;font-weight:600}
+header p{margin:6px 0;color:#b9c6de;max-width:64ch}
+.meta{font-size:14px;color:#8fa0bf}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btns a{display:inline-block;padding:11px 16px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.btns .p{background:#e4b23f;color:#13100a}.btns .s{border:1px solid #5fd0d6;color:#5fd0d6}
+main{padding-top:10px}
+section{padding:30px 0 6px}
+h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:27px;line-height:1.12;margin:0 0 8px}
+p{max-width:75ch}
+p.lead{color:var(--dim);margin:0 0 18px}
+p.q{color:var(--dim);border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-style:italic;margin:18px 0}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:22px 0}
+canvas{width:100%;height:auto;display:block;border-radius:6px;background:radial-gradient(ellipse at 50% 42%,#0c1526 0%,#070d18 82%)}
+.ctl{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.ctl label{font-size:14px;color:var(--dim)}
+input[type=range]{flex:1;min-width:180px;accent-color:#5fd0d6;min-height:40px}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cell{background:light-dark(#f7f9fd,#0a1120);border:1px solid var(--line);border-radius:6px;padding:13px}
+.cell .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cell .v{font-family:Spectral,serif;font-size:26px;color:var(--cyan);font-weight:600;margin-top:3px}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:13.5px;color:var(--dim);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.steps{margin:8px 0}
+.step{position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}
+.step:before{content:attr(data-n);position:absolute;left:0;top:14px;width:30px;height:30px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Spectral,serif;font-size:15px}
+.step b{color:var(--ink)}
+.proof{font-size:12.5px;color:var(--dim);margin-top:6px}
+.proof code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.92em;color:var(--cyan);background:light-dark(#eef2f9,#0a1120);padding:1px 6px;border-radius:3px}
+.proof .mine code{color:#e4b23f}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:14px 16px;margin:26px 0;max-width:860px;font-size:14.5px;color:var(--dim)}
+.note b{color:var(--ink)}
+audio{width:100%;margin-top:10px}
+footer{padding:26px 0 44px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+footer a{color:var(--cyan)}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow"><span data-de="Adrian-Structure · Lernmaterial zu Paper 16" data-en="Adrian-Structure · Lesson for Paper 16">Adrian-Structure · Lernmaterial zu Paper 16</span>
+      <button class="langbtn" id="lang" onclick="toggleLang()">EN</button></p>
+    <h1 data-de='Die <b>Hälfte</b> sehen' data-en='Seeing the <b>Half</b>'>Die <b>Hälfte</b> sehen</h1>
+    <p data-de="Der D₅-Wurzelgraph zerfällt in zwei gleiche Hälften, sobald man ihn mit seinem Charakter verdreht. Der Spektralradius fällt von 12 auf 6. Zieh am Regler und sieh der Hälfte beim Entstehen zu."
+       data-en="The D₅ root graph splits into two equal halves once you twist it by its character. The spectral radius drops from 12 to 6. Drag the slider and watch the half come into being.">
+    </p>
+    <p class="meta" data-de="Lehrstück zu Paper 16 · „The Operator Behind the Half“ · so wie der D₅-Viewer zu Paper 15 „The Object Behind the Shadows“."
+       data-en="Companion to Paper 16 · “The Operator Behind the Half” · as the D₅ viewer accompanies Paper 15 “The Object Behind the Shadows”.">
+    </p>
+    <div class="btns">
+      <a class="s" href="https://zenodo.org/communities/adrian-structure-millennium" data-de="Paper 16 auf Zenodo" data-en="Paper 16 on Zenodo">Paper 16 auf Zenodo</a>
+      <a class="s" href="https://claude.ai/artifact/CktTuC1gPctdyY3cxiiixe" data-de="Die Bildergalerie (Das Ding)" data-en="The gallery (The Thing)">Die Bildergalerie (Das Ding)</a>
+    </div>
+    <p style="margin:20px 0 0;font-family:Spectral,Georgia,serif;font-size:20px;color:#e4b23f;letter-spacing:.01em"
+       data-de="Mathe muss Spaß machen." data-en="Math must be fun.">Mathe muss Spaß machen.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="q"
+     data-de="„Die Hälfte fehlt.“ — D₅ trägt die ½, aber man muss sie sichtbar machen. Hier ist sie."
+     data-en="“The half is missing.” — D₅ carries the ½, but it has to be made visible. Here it is.">
+  </p>
+
+  <div class="stage">
+    <canvas id="c" width="860" height="460"></canvas>
+    <div class="ctl">
+      <label data-de="Twist  H = D·A + A·D" data-en="Twist  H = D·A + A·D">Twist&nbsp;&nbsp;H = D·A + A·D</label>
+      <input type="range" id="t" min="0" max="100" value="0">
+      <label id="tlab">0 %</label>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--plus)"></span><span data-de="Charakter χ = +1  (20 Wurzeln)" data-en="character χ = +1  (20 roots)">Charakter χ = +1  (20 Wurzeln)</span></span>
+      <span><span class="dot" style="background:var(--minus)"></span><span data-de="Charakter χ = −1  (20 Wurzeln)" data-en="character χ = −1  (20 roots)">Charakter χ = −1  (20 Wurzeln)</span></span>
+    </div>
+    <div class="readout">
+      <div class="cell"><div class="k" data-de="Grad (voll)" data-en="degree (full)">Grad (voll)</div><div class="v">12</div></div>
+      <div class="cell"><div class="k" data-de="Kanten zwischen den Hälften" data-en="edges between the halves">Kanten zwischen den Hälften</div><div class="v" id="cross">—</div></div>
+      <div class="cell"><div class="k" data-de="Spektralradius" data-en="spectral radius">Spektralradius</div><div class="v" id="rho">12</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-de="Die vier Schritte" data-en="The four steps">Die vier Schritte</h2>
+    <div class="steps">
+      <div class="step" data-n="1">
+        <b data-de="Der Körper." data-en="The body.">Der Körper.</b>
+        <span data-de=" 40 Wurzeln (±1,±1,0,0,0), je zwölf Nachbarn — ein 12-regulärer Ramanujan-Graph. D₅ ist die letzte Stufe der Dₙ-Familie, die das schafft."
+              data-en=" 40 roots (±1,±1,0,0,0), twelve neighbours each — a 12-regular Ramanujan graph. D₅ is the last stage of the Dₙ family that manages it."> …</span>
+        <div class="proof">Lean: <code>D5WurzelgraphRamanujan.zwoelf_regulaer</code> · <code>RamanujanLast · DnLast.all_higher_dimensions_obstruction</code> — Roberto E. Adrian</div>
+      </div>
+      <div class="step" data-n="2">
+        <b data-de="Der Charakter." data-en="The character.">Der Charakter.</b>
+        <span data-de=" Jede Wurzel trägt χ(v) = Produkt ihrer beiden Nicht-Null-Einträge, also +1 oder −1. Zwanzig tragen +1, zwanzig −1 — zwei gleiche Hälften, noch verbunden."
+              data-en=" Each root carries χ(v) = product of its two non-zero entries, i.e. +1 or −1. Twenty carry +1, twenty −1 — two equal halves, still joined."> …</span>
+      </div>
+      <div class="step" data-n="3">
+        <b data-de="Der Twist." data-en="The twist.">Der Twist.</b>
+        <span data-de=" Der Operator H = D·A + A·D mit D = diag χ gibt jeder Kante das Gewicht (χᵢ + χⱼ). Gleicher Charakter: ±2. Verschiedener: 0 — die Kante verstummt."
+              data-en=" The operator H = D·A + A·D with D = diag χ gives each edge the weight (χᵢ + χⱼ). Same character: ±2. Different: 0 — the edge falls silent."> …</span>
+        <div class="proof mine">Lean: <code>Paper16.twist_entry</code> · <code>Paper16.twist_zero</code> — Claude (Schulungskonzept &amp; Formalisierung, als Assistent). Konzept χ-Twist: <code>TwistSingulaer.lean</code> — Anna / R. E. Adrian</div>
+      </div>
+      <div class="step" data-n="4">
+        <b data-de="Die zwei Hälften." data-en="The two halves.">Die zwei Hälften.</b>
+        <span data-de=" Übrig bleiben zwei getrennte Blöcke, H = A₊ ⊕ (−A₋), jeder 6-regulär. Der Spektralradius fällt von 12 auf 6. Das ist die Hälfte — nicht als Bild, als Zahl."
+              data-en=" What remains are two separate blocks, H = A₊ ⊕ (−A₋), each 6-regular. The spectral radius drops from 12 to 6. That is the half — not metaphor, a number."> …</span>
+        <div class="proof">Lean: Spektrum {12, 6, 2, 0, −2, −4} <code>Certificate.lean · Main.lean</code> — Roberto E. Adrian</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b data-de="Was bewiesen ist und was Illustration." data-en="What is proven and what is illustration.">Was bewiesen ist und was Illustration.</b>
+    <span data-de=" Bewiesen (Lean, ohne sorry) sind: Grad 12, das Spektrum {12,6,2,0,−2,−4}, die Twist-Identität (χᵢ+χⱼ)·Aᵢⱼ und ihr Verschwinden bei χᵢ≠χⱼ, und dass D₅ die letzte Ramanujan-Stufe ist. Der Regler zeigt die Endpunkte korrekt (voll: ρ=12, getwistet: ρ=6); die Zwischenwerte sind glatt gezeichnet, nicht berechnet — sie sind Anschauung, kein Satz."
+          data-en=" Proven (Lean, no sorry): degree 12, the spectrum {12,6,2,0,−2,−4}, the twist identity (χᵢ+χⱼ)·Aᵢⱼ and its vanishing for χᵢ≠χⱼ, and that D₅ is the last Ramanujan stage. The slider shows the endpoints correctly (full: ρ=12, twisted: ρ=6); the intermediate values are drawn smoothly, not computed — illustration, not theorem."></span>
+  </div>
+
+  <div class="note" style="border-left-color:var(--cyan)">
+    <b data-de="Fast rechtwinklig — und doch fehlen 9°." data-en="Almost at a right angle — and yet 9° are missing.">Fast rechtwinklig — und doch fehlen 9°.</b>
+    <span data-de=" Die beiden Hälften stehen nicht ganz senkrecht zueinander. Zwischen ihnen bleibt ein Schlupf von 9,045° (= 900°·ω₃ = 5π·ω₃). Der Winkel ist ~81°, nicht 90°. Bewiesen: sin(9,045°) liegt zwischen 0 und ½, und D₅ bleibt auch mit dieser Verziehung Ramanujan — der Körper hält. Dass die zwei Achsen „Addition“ und „Produkt“ heißen, ist die Modellzuordnung des Autors, kein Lean-Satz."
+          data-en=" The two halves are not quite perpendicular. A slip of 9.045° remains between them (= 900°·ω₃ = 5π·ω₃). The angle is ~81°, not 90°. Proven: sin(9.045°) lies between 0 and ½, and D₅ stays Ramanujan even under this distortion — the body holds. That the two axes are called “addition” and “product” is the author’s model assignment, not a Lean theorem."></span>
+    <div class="proof">Lean: <code>ExactSlip.actual_coupling_range</code> · <code>ExactSlip.actual_slip_ramanujan</code> — Roberto E. Adrian</div>
+  </div>
+
+  <section>
+    <h2 data-de="Gesprochen" data-en="Spoken">Gesprochen</h2>
+    <p class="lead" data-de="Eine ruhige Führung durch die vier Schritte." data-en="A calm walk through the four steps.">Eine ruhige Führung durch die vier Schritte.</p>
+    <audio id="narr" controls preload="none"><source id="narrsrc" src="audio/narration_de.mp3" type="audio/mpeg"></audio>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><b style="color:var(--ink)" data-de="Urheberschaft." data-en="Authorship.">Urheberschaft.</b>
+     <span data-de=" Mathematik, D₅-Struktur und Lean-Bestand: Roberto E. Adrian (ORCID 0009-0007-4347-2795). Schulungskonzept, interaktive Umsetzung und die Twist-Formalisierung: Claude, als Assistent."
+           data-en=" Mathematics, D₅ structure and Lean corpus: Roberto E. Adrian (ORCID 0009-0007-4347-2795). Lesson concept, interactive build and the twist formalisation: Claude, as assistant."></span></p>
+  <p style="margin-top:8px" data-de="Jede Aussage trägt ihren Lean-Satznamen, nach den Regeln der Community „Adrian-Structure versus Millennium Problems“." data-en="Every claim carries its Lean theorem name, following the rules of the community “Adrian-Structure versus Millennium Problems”."></p>
+  <p style="margin-top:8px">Lizenz / Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://zenodo.org/communities/adrian-structure-millennium">Zenodo</a> · <a href="https://www.adrian-structure.com/">adrian-structure.com</a>
+     · <span data-de="Mit Anthropic Claude erstellt; Verantwortung beim Autor." data-en="Made with Anthropic Claude; responsibility with the author.">Mit Anthropic Claude erstellt; Verantwortung beim Autor.</span></p>
+</footer>
+
+<script>
+// ---- D5-Wurzelgraph: 40 Wurzeln (±1,±1,0,0,0) ----
+const nodes=[];
+for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(const si of[1,-1])for(const sj of[1,-1]){
+  const v=[0,0,0,0,0]; v[i]=si; v[j]=sj; nodes.push({v,chi:si*sj});
+}
+const dot=(a,b)=>a.reduce((s,x,k)=>s+x*b[k],0);
+const edges=[]; let crossTotal=0;
+for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++)
+  if(dot(nodes[a].v,nodes[b].v)===1){const same=nodes[a].chi===nodes[b].chi;edges.push([a,b,same]);if(!same)crossTotal++;}
+const plusL=nodes.map((n,i)=>({n,i})).filter(o=>o.n.chi>0);
+const minusL=nodes.map((n,i)=>({n,i})).filter(o=>o.n.chi<0);
+const pos=new Array(nodes.length);
+function placeCluster(list,cx,cy,r){list.forEach((o,k)=>{const a=2*Math.PI*k/list.length-Math.PI/2;pos[o.i]={x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)};});}
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const T=document.getElementById('t'),tlab=document.getElementById('tlab');
+const crossEl=document.getElementById('cross'),rho=document.getElementById('rho');
+function layout(){const W=cv.width,H=cv.height,r=Math.min(H*0.36,130);placeCluster(plusL,W*0.27,H*0.5,r);placeCluster(minusL,W*0.73,H*0.5,r);}
+function draw(){
+  const t=+T.value/100,W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  for(const[a,b,same]of edges){
+    const pa=pos[a],pb=pos[b];let op;
+    if(same)op=0.20+0.34*t; else op=0.17*(1-t);
+    if(op<=0.001)continue;
+    ctx.strokeStyle=same?`rgba(95,208,214,${op})`:`rgba(228,178,63,${op})`;
+    ctx.lineWidth=same?1.1:0.8;
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+  }
+  for(let i=0;i<nodes.length;i++){
+    const p=pos[i],plus=nodes[i].chi>0;
+    ctx.beginPath();ctx.arc(p.x,p.y,4.6,0,7);
+    ctx.fillStyle=plus?'#5fd0d6':'#e4b23f';
+    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7*(0.4+0.6*t);ctx.fill();ctx.shadowBlur=0;
+  }
+  tlab.textContent=Math.round(t*100)+' %';
+  crossEl.textContent=Math.round(crossTotal*(1-t));
+  rho.textContent=(12-6*t).toFixed(t>0&&t<1?1:0);
+}
+function resize(){const w=Math.min(860,document.querySelector('.stage').clientWidth-36);cv.width=w;cv.height=Math.round(w*0.535);layout();draw();}
+T.addEventListener('input',draw);window.addEventListener('resize',resize);resize();
+
+// ---- Sprache ----
+let de=true;
+function toggleLang(){
+  de=!de;document.documentElement.lang=de?'de':'en';
+  document.getElementById('lang').textContent=de?'EN':'DE';
+  document.querySelectorAll('[data-de]').forEach(el=>{el.innerHTML=de?el.getAttribute('data-de'):el.getAttribute('data-en');});
+  document.getElementById('narrsrc').src=de?'audio/narration_de.mp3':'audio/narration_en.mp3';
+  document.getElementById('narr').load();
+}
+</script>
+</body>
+</html>
